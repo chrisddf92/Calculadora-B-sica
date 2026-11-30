@@ -1,0 +1,125 @@
+/* ---------- Colores (se cambian aquí y afectan todo) ---------- */
+:root {
+  --fondo-pagina: linear-gradient(135deg, #3a1c71, #d76d77, #ffaf7b);
+  --fondo-calculadora: #1c1d24;
+  --fondo-pantalla: #12131a;
+  --boton-numero: #2c2e3b;
+  --boton-numero-hover: #3a3d4e;
+  --boton-operador: #ff9f43;
+  --boton-operador-hover: #ffb36b;
+  --boton-borrar: #ff5e5e;
+  --boton-igual: #22c55e;
+  --texto: #ffffff;
+  --texto-suave: #8b8fa3;
+}
+
+/* ---------- Página ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--fondo-pagina);
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* ---------- Caja de la calculadora ---------- */
+.calculadora {
+  width: 330px;
+  padding: 22px;
+  background: var(--fondo-calculadora);
+  border-radius: 24px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+h1 {
+  margin: 0 0 16px;
+  text-align: center;
+  font-size: 22px;
+  letter-spacing: 1px;
+  color: var(--texto);
+}
+
+/* ---------- Pantalla ---------- */
+.pantalla {
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  background: var(--fondo-pantalla);
+  border-radius: 14px;
+  text-align: right;
+  overflow: hidden;
+}
+
+#historial {
+  min-height: 20px;
+  font-size: 15px;
+  color: var(--texto-suave);
+}
+
+#pantalla {
+  font-size: 40px;
+  font-weight: 600;
+  color: var(--texto);
+  white-space: nowrap;
+  overflow-x: auto;
+}
+
+/* ---------- Botones ---------- */
+.botones {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 columnas iguales */
+  gap: 10px;
+}
+
+button {
+  height: 60px;
+  border: none;
+  border-radius: 14px;
+  background: var(--boton-numero);
+  color: var(--texto);
+  font-size: 22px;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+}
+
+button:hover {
+  background: var(--boton-numero-hover);
+}
+
+button:active {
+  transform: scale(0.94); /* efecto al presionar */
+}
+
+/* Botón que ocupa 2 columnas (C y 0) */
+.doble {
+  grid-column: span 2;
+}
+
+.operador {
+  background: var(--boton-operador);
+}
+
+.operador:hover {
+  background: var(--boton-operador-hover);
+}
+
+.borrar {
+  background: var(--boton-borrar);
+}
+
+.borrar:hover {
+  background: #ff7b7b;
+}
+
+.igual {
+  background: var(--boton-igual);
+}
+
+.igual:hover {
+  background: #4ade80;
+}
